@@ -10,6 +10,9 @@ on:
 permissions:
   contents: read
 
+env:
+  GRADLE_OPTS: "-Dorg.gradle.internal.http.connectionTimeout=120000 -Dorg.gradle.internal.http.socketTimeout=120000"
+
 jobs:
   build:
     name: Test & Build APK
@@ -27,7 +30,11 @@ jobs:
 
       - name: Accept Android SDK licenses
         run: |
-          SDKMANAGER=$(find "${ANDROID_HOME:-/usr/local/lib/android/sdk}/cmdline-tools" -name sdkmanager -type f 2>/dev/null | head -n 1)
+          SDK_DIR="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          mkdir -p "$SDK_DIR/licenses"
+          printf "\n24333f8a63b6825ea9c5514f83c2829b004d1fee\nd56f5187479451eabf01fb78af6dfcb131a6481e\n8933bad161af4178b1185d1a37fbf41ea5269c55" > "$SDK_DIR/licenses/android-sdk-license"
+          printf "\n84831b9409646a918e30573bab4c9c91346d8abd\n504667f4c0de7af1a06de9f4b1727b84351f2910" > "$SDK_DIR/licenses/android-sdk-preview-license"
+          SDKMANAGER=$(find "$SDK_DIR/cmdline-tools" -name sdkmanager -type f 2>/dev/null | head -n 1)
           if [ -n "$SDKMANAGER" ]; then
             yes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true
           fi
@@ -55,10 +62,41 @@ jobs:
           fi
 
       - name: Run unit tests (GPT/MBR/FAT32/exFAT/ISO + ASUS Helper)
-        run: gradle :app:testDebugUnitTest --tests "com.example.BootForgeEngineTest" --tests "com.example.AsusBootHelperTest" --tests "com.example.ExampleUnitTest" --stacktrace
+        run: |
+          for attempt in 1 2 3; do
+            echo "=== Unit tests attempt $attempt/3 ==="
+            if gradle :app:testDebugUnitTest \
+              --tests "com.example.BootForgeEngineTest" \
+              --tests "com.example.AsusBootHelperTest" \
+              --tests "com.example.ExampleUnitTest" \
+              --no-daemon \
+              --max-workers=2 \
+              --console=plain; then
+              exit 0
+            fi
+            if [ "$attempt" -lt 3 ]; then
+              echo "Gradle artifact download or test failed; retrying in 10s..."
+              sleep 10
+            fi
+          done
+          exit 1
 
       - name: Build Debug APK
-        run: gradle :app:assembleDebug --stacktrace
+        run: |
+          for attempt in 1 2 3; do
+            echo "=== Assemble Debug APK attempt $attempt/3 ==="
+            if gradle :app:assembleDebug \
+              --no-daemon \
+              --max-workers=2 \
+              --console=plain; then
+              exit 0
+            fi
+            if [ "$attempt" -lt 3 ]; then
+              echo "Gradle build failed; retrying in 10s..."
+              sleep 10
+            fi
+          done
+          exit 1
 
       - name: Upload Debug APK artifact
         uses: actions/upload-artifact@v4
@@ -77,7 +115,7 @@ jobs:
         run: |
           if [ -n "$KEYSTORE_BASE64" ] && [ -n "$STORE_PASSWORD" ] && [ -n "$KEY_PASSWORD" ]; then
             echo "$KEYSTORE_BASE64" | base64 --decode > my-upload-key.jks
-            gradle :app:assembleRelease --stacktrace
+            gradle :app:assembleRelease --no-daemon --max-workers=2 --console=plain
             echo "built=true" >> "$GITHUB_OUTPUT"
           else
             echo "Keystore secrets not configured; skipping signed release build."

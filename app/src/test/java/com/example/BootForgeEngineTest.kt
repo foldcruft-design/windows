@@ -42,10 +42,10 @@ class BootForgeEngineTest {
     private class InMemoryIsoSource(private val bytes: ByteArray) : RandomAccessSource {
         override val size: Long = bytes.size.toLong()
 
-        override fun readAt(position: Long, dest: ByteArray, destOffset: Int, length: Int): Int {
-            if (position >= bytes.size) return -1
-            val count = minOf(length, bytes.size - position.toInt())
-            System.arraycopy(bytes, position.toInt(), dest, destOffset, count)
+        override fun readAt(offset: Long, dest: ByteArray, destOffset: Int, length: Int): Int {
+            if (offset >= bytes.size) return -1
+            val count = minOf(length, bytes.size - offset.toInt())
+            System.arraycopy(bytes, offset.toInt(), dest, destOffset, count)
             return count
         }
 

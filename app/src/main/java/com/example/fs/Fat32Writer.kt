@@ -31,7 +31,7 @@ class Fat32Writer(
     private val totalClusters: Long
     private val sanitizedLabel: String = formatVolumeLabel(volumeLabel)
 
-    private val fatCache = IntArray(4 * 1024 * 1024)
+    private val fatCache: IntArray
     private var nextFreeCluster: Int = 3
     private val rootDir = DirNode(name = "", cluster = 2, parentCluster = 2)
     private val fatEntriesPerSector = blockSize / 4
@@ -72,12 +72,14 @@ class Fat32Writer(
         fat2StartLba = fat1StartLba + sectorsPerFat
         dataStartLba = fat2StartLba + sectorsPerFat
         totalClusters = ((partitionSectors - reservedSectors - fatCount * sectorsPerFat) / sectorsPerCluster)
-            .coerceAtMost(fatCache.size.toLong() - 4L)
+            .coerceAtMost(4L * 1024 * 1024 - 4L)
 
         if (totalClusters < 65525L && partBytes > 64L * 1024 * 1024) {
             // Standard FAT32 threshold check; smaller synthetic test partitions are allowed below 64 MiB
             throw IOException("Слишком маленький раздел FAT32 (кластеров: $totalClusters)")
         }
+
+        fatCache = IntArray((totalClusters.toInt() + 4).coerceAtLeast(16))
 
         // Standard FAT32 initial entries
         fatCache[0] = 0x0FFFFFF8
