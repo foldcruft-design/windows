@@ -22,6 +22,6 @@ dependencyResolutionManagement {
   }
 }
 
-rootProject.name = "ASUS Boot Helper"
+rootProject.name = "BootForge"
 
 include(":app")

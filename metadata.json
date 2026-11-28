@@ -1,6 +1,6 @@
 {
-  "name": "ASUS Boot Helper",
-  "description": "Помощник по подготовке MBR/FAT32 флешки (Rufus, diskpart .bat скрипт) и настройке Legacy BIOS Aptio 2012 на старых ноутбуках ASUS",
+  "name": "BootForge",
+  "description": "Android-утилита в стиле Liquid Glass для создания загрузочных USB-флешек Windows (OTG без root, GPT/UEFI + MBR/BIOS, >4 ГБ install.wim) и помощник ASUS Boot Helper",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

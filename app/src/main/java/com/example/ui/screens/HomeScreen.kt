@@ -201,12 +201,12 @@ fun HomeScreen(
                             }
                             Column {
                                 Text(
-                                    text = stringResource(R.string.app_name),
+                                    text = stringResource(R.string.asus_helper_title),
                                     style = MaterialTheme.typography.headlineSmall,
                                     color = InkBlack,
                                 )
                                 Text(
-                                    text = stringResource(R.string.app_subtitle),
+                                    text = stringResource(R.string.asus_helper_subtitle),
                                     style = MaterialTheme.typography.labelSmall,
                                     color = InkSecondary,
                                 )
@@ -370,7 +370,7 @@ fun HomeScreen(
                         .testTag("preview_script_button"),
                 )
 
-                Spacer(Modifier.height(10.dp))
+                Spacer(Modifier.height(92.dp))
             }
         }
     }
