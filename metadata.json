@@ -1,0 +1,6 @@
+{
+  "name": "BootForge",
+  "description": "Rootless Android utility to create bootable Windows UEFI/BIOS USB drives from ISO images with >4GB install.wim support",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

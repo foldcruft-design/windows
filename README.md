@@ -1,11 +1,19 @@
-<div align="center">
+# BootForge — Windows Bootable USB Creator (Android, No Root)
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Android-приложение на Kotlin + Jetpack Compose для создания загрузочной USB-флешки Windows 10/11 из ISO-образа **без root-прав**, с поддержкой больших `install.wim` (> 4 ГБ).
 
-  <h1>Built with AI Studio</h2>
+## Как собрать APK через GitHub Actions
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+1. Загрузите этот проект в репозиторий GitHub (ветка `main` или `master`).
+2. Откройте вкладку **Actions** → **Build BootForge Android APK**.
+3. Сборка запустится автоматически (или нажмите **Run workflow** вручную).
+4. После завершения прокрутите страницу сборки вниз до раздела **Artifacts** и скачайте **`BootForge-debug-apk`**.
+5. Распакуйте архив и установите `app-debug.apk` на Android-смартфон.
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## Как создать загрузочную флешку и запустить ПК
 
-</div>
+1. Подключите USB-флешку (рекомендуется от 8 ГБ) к телефону через OTG-переходник и выдайте приложению разрешение USB Host.
+2. Нажмите **«Выбрать ISO-файл»** и укажите официальный образ Windows 10/11 (`.iso`).
+3. Выберите схему **GPT · UEFI** (для современных ПК и Secure Boot) или **MBR · Legacy BIOS** (для старых ПК).
+4. Нажмите **«Создать загрузочную флешку»** и дождитесь завершения записи (не отключайте OTG).
+5. Вставьте флешку в ПК, откройте Boot Menu (`F12`, `F8`, `F11` или `ESC`) и выберите **UEFI: \<ваша флешка\>**.

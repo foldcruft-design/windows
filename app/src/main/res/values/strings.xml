@@ -1,0 +1,75 @@
+<resources>
+    <string name="app_name">BootForge</string>
+    <string name="app_subtitle">Windows Bootable USB Creator · No Root</string>
+
+    <!-- USB Section -->
+    <string name="section_usb_drive">USB-накопитель (OTG)</string>
+    <string name="action_refresh_usb">Обновить USB</string>
+    <string name="action_grant_usb_permission">Выдать доступ к USB</string>
+    <string name="usb_empty_title">OTG-флешка не обнаружена</string>
+    <string name="usb_empty_hint">Подключите USB-флешку (от 8 ГБ) через OTG-переходник. Root-права не требуются.</string>
+    <string name="usb_permission_needed">Требуется разрешение Android USB Host</string>
+    <string name="usb_ready_badge">ГОТОВА</string>
+    <string name="usb_locked_badge">НЕТ ДОСТУПА</string>
+    <string name="usb_block_info">%1$s · Сектор %2$d Б · %3$s</string>
+
+    <!-- ISO Section -->
+    <string name="section_iso_image">ISO-образ Windows</string>
+    <string name="action_pick_iso">Выбрать ISO-файл</string>
+    <string name="action_change_iso">Сменить ISO</string>
+    <string name="iso_empty_title">Образ не выбран</string>
+    <string name="iso_empty_hint">Выберите официальный Windows 10/11 ISO (поддержка UDF 1.02 и ISO9660/Joliet, потоковое чтение без распаковки в память телефона).</string>
+    <string name="iso_analyzing">Анализ структуры ISO/UDF…</string>
+    <string name="iso_large_wim_badge">install.wim &gt; 4 ГБ · Dual-Partition активен</string>
+    <string name="iso_uefi_ok_badge">UEFI загрузчик найден</string>
+
+    <!-- Partition Scheme Section -->
+    <string name="section_partition_scheme">Схема разметки и загрузки</string>
+    <string name="scheme_gpt_title">GPT · UEFI (Рекомендуется)</string>
+    <string name="scheme_gpt_desc">Современные ПК и ноутбуки (Secure Boot совместим). Раздел 1: FAT32 (EFI + boot.wim), Раздел 2: exFAT (install.wim &gt; 4 ГБ).</string>
+    <string name="scheme_mbr_title">MBR · Legacy BIOS / UEFI</string>
+    <string name="scheme_mbr_desc">Старые ПК с BIOS (CSM). Активный раздел 1: FAT32 (загрузчик + boot.wim), Раздел 2: exFAT (sources / install.wim).</string>
+
+    <!-- Partition Preview -->
+    <string name="partition_map_title">Будущая структура флешки</string>
+    <string name="partition_p1_label">P1 · FAT32 (BOOT_EFI)</string>
+    <string name="partition_p2_label">P2 · exFAT (WIN_DATA)</string>
+
+    <!-- Action & Confirmation -->
+    <string name="action_start_flash">Создать загрузочную флешку</string>
+    <string name="action_cancel_flash">Остановить запись</string>
+    <string name="action_reset_done">Готово · Новый образ</string>
+    <string name="confirm_dialog_title">Стереть все данные на флешке?</string>
+    <string name="confirm_dialog_body">Накопитель «%1$s» (%2$s) будет полностью переразмечен в %3$s. Все файлы на флешке будут безвозвратно удалены!\n\nНе отключайте OTG-кабель до завершения записи.</string>
+    <string name="confirm_dialog_proceed">Стереть и записать</string>
+    <string name="confirm_dialog_cancel">Отмена</string>
+
+    <!-- Progress & Telemetry -->
+    <string name="progress_speed_format">%1$.1f МБ/с</string>
+    <string name="progress_eta_format">Осталось ~%1$s</string>
+    <string name="progress_bytes_format">%1$s / %2$s</string>
+    <string name="stage_idle">Ожидание запуска</string>
+    <string name="stage_opening_usb">Инициализация USB SCSI блока…</string>
+    <string name="stage_parsing_iso">Чтение каталогов ISO/UDF…</string>
+    <string name="stage_writing_table">Запись таблицы разделов…</string>
+    <string name="stage_formatting_fat32">Форматирование FAT32 (EFI Boot)…</string>
+    <string name="stage_copying_boot">Копирование загрузчика EFI и boot.wim…</string>
+    <string name="stage_formatting_exfat">Форматирование exFAT (Windows Data)…</string>
+    <string name="stage_copying_data">Потоковая запись install.wim и файлов Windows…</string>
+    <string name="stage_finalizing">Запись таблиц FAT, Bitmap и синхронизация…</string>
+    <string name="stage_completed">Загрузочная флешка готова!</string>
+    <string name="stage_failed">Ошибка записи</string>
+    <string name="stage_cancelled">Запись отменена</string>
+
+    <!-- Terminal / Diagnostics -->
+    <string name="console_title">Журнал операций (SCSI / FS)</string>
+    <string name="console_toggle_cd">Показать или скрыть журнал операций</string>
+    <string name="guide_card_title">Как загрузить ПК с этой флешки</string>
+    <string name="guide_card_body">1. Безопасно извлеките флешку из телефона и вставьте в выключенный ПК.\n2. Включите ПК и нажимайте клавишу Boot Menu (F12, F8, F11 или ESC).\n3. Выберите UEFI: &lt;имя вашей флешки&gt;.\n4. Установщик Windows (WinPE) загрузится с раздела FAT32 и автоматически подхватит install.wim с раздела exFAT.</string>
+
+    <!-- Notification -->
+    <string name="notif_channel_name">Запись загрузочной USB-флешки</string>
+    <string name="notif_title_flashing">BootForge: запись Windows на USB</string>
+    <string name="notif_title_done">BootForge: загрузочная флешка готова</string>
+    <string name="notif_title_error">BootForge: ошибка записи USB</string>
+</resources>
