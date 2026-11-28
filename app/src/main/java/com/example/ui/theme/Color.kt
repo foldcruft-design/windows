@@ -2,26 +2,17 @@ package com.example.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-// Industrial Precision Workstation Palette (Dark-first)
-val ObsidianBg = Color(0xFF0A0F18)
-val SlateSurface = Color(0xFF111826)
-val SlateSurfaceElevated = Color(0xFF182235)
-val SlateSurfaceHigh = Color(0xFF202D44)
-val SteelBorder = Color(0xFF2B3A55)
+// Pure Monochrome White-Gray Titanium & Liquid Glass Palette (iOS 26 aesthetic)
+val CanvasAlabaster = Color(0xFFF3F4F7)
+val CanvasSilver = Color(0xFFE5E7EC)
+val GlassWhite = Color(0xFFFFFFFF)
+val GlassMist = Color(0xFFEBECEF)
+val GlassStone = Color(0xFFD8DCE3)
 
-val ElectricCyan = Color(0xFF00D4FF)
-val DeepCyanContainer = Color(0xFF073647)
-val OnElectricCyan = Color(0xFF001F29)
+val InkBlack = Color(0xFF111318)
+val InkCharcoal = Color(0xFF2B2F38)
+val InkSecondary = Color(0xFF565D6B)
+val InkMuted = Color(0xFF7D8492)
 
-val AmberPulse = Color(0xFFFFB020)
-val AmberContainer = Color(0xFF3A2706)
-
-val EmeraldReady = Color(0xFF10B981)
-val EmeraldContainer = Color(0xFF063325)
-
-val CrimsonError = Color(0xFFF43F5E)
-val CrimsonContainer = Color(0xFF3F0C18)
-
-val IceWhite = Color(0xFFF1F5F9)
-val SlateTextSecondary = Color(0xFF94A3B8)
-val SlateTextMuted = Color(0xFF64748B)
+val HairlineBorder = Color(0xFFC8CDD6)
+val ProgressTrackGray = Color(0xFFD6DAE2)

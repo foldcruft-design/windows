@@ -3,10 +3,8 @@ package com.example.ui
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -21,10 +19,10 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Computer
@@ -40,16 +38,10 @@ import androidx.compose.material.icons.filled.Terminal
 import androidx.compose.material.icons.filled.Usb
 import androidx.compose.material.icons.filled.Verified
 import androidx.compose.material.icons.filled.Warning
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
@@ -75,16 +67,20 @@ import com.example.model.LogLevel
 import com.example.model.PartitionPlan
 import com.example.model.PartitionScheme
 import com.example.model.UsbDriveInfo
-import com.example.ui.theme.AmberPulse
-import com.example.ui.theme.CrimsonError
-import com.example.ui.theme.ElectricCyan
-import com.example.ui.theme.EmeraldReady
+import com.example.ui.glass.LiquidGlassSurface
+import com.example.ui.glass.LiquidGlassTone
+import com.example.ui.theme.GlassMist
+import com.example.ui.theme.GlassWhite
+import com.example.ui.theme.InkBlack
+import com.example.ui.theme.InkCharcoal
+import com.example.ui.theme.InkMuted
+import com.example.ui.theme.InkSecondary
 import com.example.ui.theme.JetBrainsMonoFontFamily
-import com.example.ui.theme.SlateSurfaceHigh
+import com.example.ui.theme.ProgressTrackGray
 import java.util.Locale
 
 @Composable
-fun SectionCard(
+fun GlassSectionCard(
     stepNumber: String,
     title: String,
     icon: ImageVector,
@@ -92,11 +88,14 @@ fun SectionCard(
     trailing: (@Composable () -> Unit)? = null,
     content: @Composable () -> Unit,
 ) {
-    Card(
+    LiquidGlassSurface(
         modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(20.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.7f)),
+        cornerRadius = 26.dp,
+        tone = LiquidGlassTone.LIGHT,
+        blurRadius = 5.dp,
+        refractionHeight = 18.dp,
+        refractionAmount = 26.dp,
+        shadowElevation = 14.dp,
     ) {
         Column(modifier = Modifier.padding(18.dp)) {
             Row(
@@ -109,29 +108,32 @@ fun SectionCard(
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                     modifier = Modifier.weight(1f),
                 ) {
-                    Surface(
-                        shape = RoundedCornerShape(10.dp),
-                        color = MaterialTheme.colorScheme.primaryContainer,
-                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.35f)),
+                    LiquidGlassSurface(
+                        cornerRadius = 11.dp,
+                        tone = LiquidGlassTone.DARK,
+                        blurRadius = 3.dp,
+                        refractionHeight = 10.dp,
+                        refractionAmount = 14.dp,
+                        shadowElevation = 4.dp,
                     ) {
                         Text(
                             text = stepNumber,
                             style = MaterialTheme.typography.labelMedium,
-                            color = MaterialTheme.colorScheme.primary,
+                            color = GlassWhite,
                             fontWeight = FontWeight.Bold,
-                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 5.dp),
+                            modifier = Modifier.padding(horizontal = 9.dp, vertical = 5.dp),
                         )
                     }
                     Icon(
                         imageVector = icon,
                         contentDescription = null,
-                        tint = MaterialTheme.colorScheme.primary,
+                        tint = InkBlack,
                         modifier = Modifier.size(20.dp),
                     )
                     Text(
                         text = title,
                         style = MaterialTheme.typography.titleMedium,
-                        color = MaterialTheme.colorScheme.onSurface,
+                        color = InkBlack,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
@@ -148,6 +150,138 @@ fun SectionCard(
 }
 
 @Composable
+fun GlassActionButton(
+    text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    icon: ImageVector? = null,
+    tone: LiquidGlassTone = LiquidGlassTone.DARK,
+    enabled: Boolean = true,
+) {
+    val contentColor = when {
+        tone == LiquidGlassTone.DARK && enabled -> GlassWhite
+        tone == LiquidGlassTone.DARK -> GlassWhite.copy(alpha = 0.72f)
+        enabled -> InkBlack
+        else -> InkMuted
+    }
+
+    LiquidGlassSurface(
+        modifier = modifier
+            .height(54.dp)
+            .minimumInteractiveComponentSize(),
+        cornerRadius = 27.dp,
+        tone = tone,
+        blurRadius = 4.dp,
+        refractionHeight = 16.dp,
+        refractionAmount = 28.dp,
+        shadowElevation = if (enabled) 10.dp else 2.dp,
+        onClick = onClick,
+        enabled = enabled,
+        contentAlignment = Alignment.Center,
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 18.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.Center,
+        ) {
+            if (icon != null) {
+                Icon(
+                    imageVector = icon,
+                    contentDescription = null,
+                    tint = contentColor,
+                    modifier = Modifier.size(19.dp),
+                )
+                Spacer(Modifier.width(8.dp))
+            }
+            Text(
+                text = text,
+                style = MaterialTheme.typography.labelLarge,
+                color = contentColor,
+                fontWeight = FontWeight.SemiBold,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+    }
+}
+
+@Composable
+fun GlassChipButton(
+    text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    icon: ImageVector? = null,
+    isLoading: Boolean = false,
+    enabled: Boolean = true,
+) {
+    LiquidGlassSurface(
+        modifier = modifier.minimumInteractiveComponentSize(),
+        cornerRadius = 16.dp,
+        tone = LiquidGlassTone.ELEVATED,
+        blurRadius = 4.dp,
+        refractionHeight = 12.dp,
+        refractionAmount = 20.dp,
+        shadowElevation = 6.dp,
+        onClick = onClick,
+        enabled = enabled && !isLoading,
+        contentAlignment = Alignment.Center,
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 9.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(5.dp),
+        ) {
+            if (isLoading) {
+                CircularProgressIndicator(
+                    modifier = Modifier.size(14.dp),
+                    strokeWidth = 2.dp,
+                    color = InkBlack,
+                )
+            } else if (icon != null) {
+                Icon(
+                    imageVector = icon,
+                    contentDescription = text,
+                    tint = InkBlack,
+                    modifier = Modifier.size(15.dp),
+                )
+            }
+            Text(
+                text = text,
+                style = MaterialTheme.typography.labelSmall,
+                color = InkBlack,
+                fontWeight = FontWeight.SemiBold,
+                maxLines = 1,
+            )
+        }
+    }
+}
+
+@Composable
+fun MonochromePill(
+    text: String,
+    filled: Boolean = false,
+) {
+    LiquidGlassSurface(
+        cornerRadius = 12.dp,
+        tone = if (filled) LiquidGlassTone.DARK else LiquidGlassTone.ELEVATED,
+        blurRadius = 3.dp,
+        refractionHeight = 10.dp,
+        refractionAmount = 14.dp,
+        shadowElevation = 3.dp,
+    ) {
+        Text(
+            text = text,
+            style = MaterialTheme.typography.labelSmall,
+            color = if (filled) GlassWhite else InkCharcoal,
+            fontWeight = FontWeight.SemiBold,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.padding(horizontal = 9.dp, vertical = 5.dp),
+        )
+    }
+}
+
+@Composable
 fun UsbDriveSection(
     drives: List<UsbDriveInfo>,
     selectedDriveId: Int?,
@@ -157,63 +291,33 @@ fun UsbDriveSection(
     onSelectDrive: (Int) -> Unit,
     onGrantPermission: (UsbDriveInfo) -> Unit,
 ) {
-    SectionCard(
+    GlassSectionCard(
         stepNumber = "01",
         title = stringResource(R.string.section_usb_drive),
         icon = Icons.Filled.Usb,
         trailing = {
-            Surface(
-                shape = RoundedCornerShape(10.dp),
-                color = MaterialTheme.colorScheme.surfaceVariant,
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
-                modifier = Modifier
-                    .minimumInteractiveComponentSize()
-                    .clip(RoundedCornerShape(10.dp))
-                    .clickable(enabled = controlsEnabled && !isScanning, onClick = onRefresh)
-                    .testTag("refresh_usb_button"),
-            ) {
-                Row(
-                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 7.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(5.dp),
-                ) {
-                    if (isScanning) {
-                        CircularProgressIndicator(
-                            modifier = Modifier.size(14.dp),
-                            strokeWidth = 2.dp,
-                            color = MaterialTheme.colorScheme.primary,
-                        )
-                    } else {
-                        Icon(
-                            imageVector = Icons.Filled.Refresh,
-                            contentDescription = stringResource(R.string.action_refresh_usb),
-                            tint = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.size(16.dp),
-                        )
-                    }
-                    Text(
-                        text = "Поиск",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurface,
-                    )
-                }
-            }
+            GlassChipButton(
+                text = "Поиск",
+                icon = Icons.Filled.Refresh,
+                isLoading = isScanning,
+                enabled = controlsEnabled,
+                onClick = onRefresh,
+                modifier = Modifier.testTag("refresh_usb_button"),
+            )
         },
     ) {
         if (drives.isEmpty()) {
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(14.dp))
-                    .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f))
-                    .border(
-                        1.dp,
-                        MaterialTheme.colorScheme.outline.copy(alpha = 0.5f),
-                        RoundedCornerShape(14.dp),
-                    )
-                    .padding(18.dp),
+            LiquidGlassSurface(
+                modifier = Modifier.fillMaxWidth(),
+                cornerRadius = 18.dp,
+                tone = LiquidGlassTone.ELEVATED,
+                blurRadius = 4.dp,
+                refractionHeight = 14.dp,
+                refractionAmount = 20.dp,
+                shadowElevation = 4.dp,
             ) {
                 Row(
+                    modifier = Modifier.padding(16.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(14.dp),
                 ) {
@@ -221,26 +325,27 @@ fun UsbDriveSection(
                         modifier = Modifier
                             .size(44.dp)
                             .clip(CircleShape)
-                            .background(MaterialTheme.colorScheme.primaryContainer),
+                            .background(Color.White.copy(alpha = 0.72f))
+                            .border(1.dp, Color.White, CircleShape),
                         contentAlignment = Alignment.Center,
                     ) {
                         Icon(
                             imageVector = Icons.Filled.Usb,
                             contentDescription = null,
-                            tint = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.size(24.dp),
+                            tint = InkCharcoal,
+                            modifier = Modifier.size(22.dp),
                         )
                     }
                     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         Text(
                             text = stringResource(R.string.usb_empty_title),
                             style = MaterialTheme.typography.titleSmall,
-                            color = MaterialTheme.colorScheme.onSurface,
+                            color = InkBlack,
                         )
                         Text(
                             text = stringResource(R.string.usb_empty_hint),
                             style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            color = InkSecondary,
                         )
                     }
                 }
@@ -270,26 +375,19 @@ private fun UsbDriveItemCard(
     onSelect: () -> Unit,
     onGrantPermission: () -> Unit,
 ) {
-    val borderColor = when {
-        isSelected && drive.hasPermission -> MaterialTheme.colorScheme.primary
-        isSelected -> AmberPulse
-        else -> MaterialTheme.colorScheme.outline
-    }
-    val containerColor = if (isSelected) {
-        MaterialTheme.colorScheme.surfaceContainerHigh
-    } else {
-        MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f)
-    }
-
-    Surface(
-        shape = RoundedCornerShape(14.dp),
-        color = containerColor,
-        border = BorderStroke(if (isSelected) 1.5.dp else 1.dp, borderColor),
+    LiquidGlassSurface(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(14.dp))
-            .clickable(enabled = enabled, onClick = onSelect)
             .testTag("usb_drive_card_${drive.deviceId}"),
+        cornerRadius = 18.dp,
+        tone = LiquidGlassTone.ELEVATED,
+        blurRadius = 4.dp,
+        refractionHeight = 14.dp,
+        refractionAmount = 20.dp,
+        shadowElevation = if (isSelected) 8.dp else 4.dp,
+        isHighlighted = isSelected,
+        onClick = onSelect,
+        enabled = enabled,
     ) {
         Column(modifier = Modifier.padding(14.dp)) {
             Row(
@@ -305,31 +403,34 @@ private fun UsbDriveItemCard(
                     Icon(
                         imageVector = Icons.Filled.Storage,
                         contentDescription = null,
-                        tint = if (drive.hasPermission) EmeraldReady else AmberPulse,
+                        tint = if (drive.hasPermission) InkBlack else InkSecondary,
                         modifier = Modifier.size(22.dp),
                     )
                     Column {
                         Text(
                             text = drive.productName,
                             style = MaterialTheme.typography.titleSmall,
-                            color = MaterialTheme.colorScheme.onSurface,
+                            color = InkBlack,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                         )
                         Text(
                             text = "${drive.manufacturerName} · VID:PID ${drive.vidPidHex}",
                             style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            color = InkSecondary,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
                         )
                     }
                 }
-                StatusPill(
+                Spacer(Modifier.width(8.dp))
+                MonochromePill(
                     text = if (drive.hasPermission) {
                         stringResource(R.string.usb_ready_badge)
                     } else {
                         stringResource(R.string.usb_locked_badge)
                     },
-                    accent = if (drive.hasPermission) EmeraldReady else AmberPulse,
+                    filled = drive.hasPermission,
                 )
             }
 
@@ -344,43 +445,28 @@ private fun UsbDriveItemCard(
                         "${drive.blockCount} LBA",
                     ),
                     style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.primary,
+                    color = InkCharcoal,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                 )
             } else {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                ) {
+                // Stacked layout prevents narrow-screen button text squishing
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Text(
                         text = stringResource(R.string.usb_permission_needed),
                         style = MaterialTheme.typography.bodySmall,
-                        color = AmberPulse,
-                        modifier = Modifier.weight(1f),
+                        color = InkSecondary,
                     )
-                    Spacer(Modifier.width(8.dp))
-                    Button(
-                        onClick = onGrantPermission,
+                    GlassActionButton(
+                        text = stringResource(R.string.action_grant_usb_permission),
+                        icon = Icons.Filled.LockOpen,
+                        tone = LiquidGlassTone.DARK,
                         enabled = enabled,
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = AmberPulse,
-                            contentColor = Color(0xFF0A0F18),
-                        ),
-                        shape = RoundedCornerShape(10.dp),
-                        modifier = Modifier.testTag("grant_usb_permission_button"),
-                    ) {
-                        Icon(
-                            imageVector = Icons.Filled.LockOpen,
-                            contentDescription = null,
-                            modifier = Modifier.size(16.dp),
-                        )
-                        Spacer(Modifier.width(6.dp))
-                        Text(
-                            text = stringResource(R.string.action_grant_usb_permission),
-                            style = MaterialTheme.typography.labelMedium,
-                            fontWeight = FontWeight.Bold,
-                        )
-                    }
+                        onClick = onGrantPermission,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .testTag("grant_usb_permission_button"),
+                    )
                 }
             }
         }
@@ -396,108 +482,110 @@ fun IsoSelectorSection(
     controlsEnabled: Boolean,
     onPickIso: () -> Unit,
 ) {
-    SectionCard(
+    GlassSectionCard(
         stepNumber = "02",
         title = stringResource(R.string.section_iso_image),
         icon = Icons.Filled.DiscFull,
         trailing = {
             if (selectedIso != null) {
-                OutlinedButton(
-                    onClick = onPickIso,
+                GlassChipButton(
+                    text = stringResource(R.string.action_change_iso),
                     enabled = controlsEnabled && !isAnalyzing,
-                    shape = RoundedCornerShape(10.dp),
-                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+                    onClick = onPickIso,
                     modifier = Modifier.testTag("change_iso_button"),
-                ) {
-                    Text(
-                        text = stringResource(R.string.action_change_iso),
-                        style = MaterialTheme.typography.labelSmall,
-                    )
-                }
+                )
             }
         },
     ) {
         when {
             isAnalyzing -> {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(14.dp))
-                        .background(MaterialTheme.colorScheme.surfaceVariant)
-                        .padding(18.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(14.dp),
+                LiquidGlassSurface(
+                    modifier = Modifier.fillMaxWidth(),
+                    cornerRadius = 18.dp,
+                    tone = LiquidGlassTone.ELEVATED,
+                    shadowElevation = 4.dp,
                 ) {
-                    CircularProgressIndicator(
-                        modifier = Modifier.size(22.dp),
-                        strokeWidth = 2.5.dp,
-                        color = MaterialTheme.colorScheme.primary,
-                    )
-                    Text(
-                        text = stringResource(R.string.iso_analyzing),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurface,
-                    )
+                    Row(
+                        modifier = Modifier.padding(16.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(14.dp),
+                    ) {
+                        CircularProgressIndicator(
+                            modifier = Modifier.size(20.dp),
+                            strokeWidth = 2.5.dp,
+                            color = InkBlack,
+                        )
+                        Text(
+                            text = stringResource(R.string.iso_analyzing),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = InkBlack,
+                        )
+                    }
                 }
             }
 
             selectedIso != null -> {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(14.dp))
-                        .background(MaterialTheme.colorScheme.surfaceContainerHigh)
-                        .border(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.45f), RoundedCornerShape(14.dp))
-                        .padding(14.dp),
-                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                LiquidGlassSurface(
+                    modifier = Modifier.fillMaxWidth(),
+                    cornerRadius = 18.dp,
+                    tone = LiquidGlassTone.ELEVATED,
+                    shadowElevation = 6.dp,
+                    isHighlighted = true,
                 ) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    Column(
+                        modifier = Modifier.padding(14.dp),
+                        verticalArrangement = Arrangement.spacedBy(10.dp),
                     ) {
-                        Icon(
-                            imageVector = Icons.Filled.Verified,
-                            contentDescription = null,
-                            tint = ElectricCyan,
-                            modifier = Modifier.size(22.dp),
-                        )
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                text = selectedIso.displayName,
-                                style = MaterialTheme.typography.titleSmall,
-                                color = MaterialTheme.colorScheme.onSurface,
-                                maxLines = 2,
-                                overflow = TextOverflow.Ellipsis,
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        ) {
+                            Icon(
+                                imageVector = Icons.Filled.Verified,
+                                contentDescription = null,
+                                tint = InkBlack,
+                                modifier = Modifier.size(22.dp),
                             )
-                            Text(
-                                text = "Том: ${selectedIso.volumeLabel} · ${ByteFormatter.formatBytes(selectedIso.fileSizeBytes)} · ${selectedIso.totalEntries} элементов",
-                                style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = selectedIso.displayName,
+                                    style = MaterialTheme.typography.titleSmall,
+                                    color = InkBlack,
+                                    maxLines = 2,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                                Text(
+                                    text = "Том: ${selectedIso.volumeLabel} · ${ByteFormatter.formatBytes(selectedIso.fileSizeBytes)} · ${selectedIso.totalEntries} элементов",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = InkSecondary,
+                                    maxLines = 2,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            }
                         }
-                    }
 
-                    FlowRow(
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        StatusPill(text = selectedIso.formatLabel, accent = ElectricCyan)
-                        if (selectedIso.hasUefiBootloader) {
-                            StatusPill(
-                                text = stringResource(R.string.iso_uefi_ok_badge),
-                                accent = EmeraldReady,
-                            )
-                        }
-                        if (selectedIso.isInstallWimOver4Gb) {
-                            StatusPill(
-                                text = stringResource(R.string.iso_large_wim_badge),
-                                accent = AmberPulse,
-                            )
-                        } else if (selectedIso.installWimPath != null) {
-                            StatusPill(
-                                text = "${selectedIso.installWimPath.substringAfterLast('/')} (${ByteFormatter.formatBytes(selectedIso.installWimSizeBytes)})",
-                                accent = EmeraldReady,
-                            )
+                        FlowRow(
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            MonochromePill(text = selectedIso.formatLabel, filled = true)
+                            if (selectedIso.hasUefiBootloader) {
+                                MonochromePill(
+                                    text = stringResource(R.string.iso_uefi_ok_badge),
+                                    filled = false,
+                                )
+                            }
+                            if (selectedIso.isInstallWimOver4Gb) {
+                                MonochromePill(
+                                    text = stringResource(R.string.iso_large_wim_badge),
+                                    filled = true,
+                                )
+                            } else if (selectedIso.installWimPath != null) {
+                                MonochromePill(
+                                    text = "${selectedIso.installWimPath.substringAfterLast('/')} (${ByteFormatter.formatBytes(selectedIso.installWimSizeBytes)})",
+                                    filled = false,
+                                )
+                            }
                         }
                     }
                 }
@@ -508,54 +596,48 @@ fun IsoSelectorSection(
                     Text(
                         text = stringResource(R.string.iso_empty_hint),
                         style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        color = InkSecondary,
                     )
-                    Button(
-                        onClick = onPickIso,
+                    GlassActionButton(
+                        text = stringResource(R.string.action_pick_iso),
+                        icon = Icons.Filled.FolderOpen,
+                        tone = LiquidGlassTone.DARK,
                         enabled = controlsEnabled,
-                        shape = RoundedCornerShape(14.dp),
+                        onClick = onPickIso,
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(50.dp)
                             .testTag("pick_iso_button"),
-                    ) {
-                        Icon(
-                            imageVector = Icons.Filled.FolderOpen,
-                            contentDescription = null,
-                            modifier = Modifier.size(20.dp),
-                        )
-                        Spacer(Modifier.width(8.dp))
-                        Text(
-                            text = stringResource(R.string.action_pick_iso),
-                            style = MaterialTheme.typography.labelLarge,
-                        )
-                    }
+                    )
                 }
             }
         }
 
         if (isoError != null) {
             Spacer(Modifier.height(10.dp))
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(12.dp))
-                    .background(MaterialTheme.colorScheme.errorContainer)
-                    .padding(12.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            LiquidGlassSurface(
+                modifier = Modifier.fillMaxWidth(),
+                cornerRadius = 14.dp,
+                tone = LiquidGlassTone.ELEVATED,
+                shadowElevation = 2.dp,
+                isHighlighted = true,
             ) {
-                Icon(
-                    imageVector = Icons.Filled.Error,
-                    contentDescription = null,
-                    tint = CrimsonError,
-                    modifier = Modifier.size(18.dp),
-                )
-                Text(
-                    text = isoError,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onErrorContainer,
-                )
+                Row(
+                    modifier = Modifier.padding(12.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Icon(
+                        imageVector = Icons.Filled.Error,
+                        contentDescription = null,
+                        tint = InkBlack,
+                        modifier = Modifier.size(18.dp),
+                    )
+                    Text(
+                        text = isoError,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = InkBlack,
+                    )
+                }
             }
         }
     }
@@ -568,7 +650,7 @@ fun PartitionSchemeSection(
     controlsEnabled: Boolean,
     onSelectScheme: (PartitionScheme) -> Unit,
 ) {
-    SectionCard(
+    GlassSectionCard(
         stepNumber = "03",
         title = stringResource(R.string.section_partition_scheme),
         icon = Icons.Filled.Memory,
@@ -612,22 +694,19 @@ private fun SchemeOptionCard(
     testTag: String,
     onClick: () -> Unit,
 ) {
-    val borderColor = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline
-    val bgColor = if (selected) {
-        MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f)
-    } else {
-        MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
-    }
-
-    Surface(
-        shape = RoundedCornerShape(14.dp),
-        color = bgColor,
-        border = BorderStroke(if (selected) 1.5.dp else 1.dp, borderColor),
+    LiquidGlassSurface(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(14.dp))
-            .clickable(enabled = enabled, onClick = onClick)
             .testTag(testTag),
+        cornerRadius = 18.dp,
+        tone = LiquidGlassTone.ELEVATED,
+        blurRadius = 4.dp,
+        refractionHeight = 14.dp,
+        refractionAmount = 20.dp,
+        shadowElevation = if (selected) 8.dp else 3.dp,
+        isHighlighted = selected,
+        onClick = onClick,
+        enabled = enabled,
     ) {
         Row(
             modifier = Modifier.padding(14.dp),
@@ -637,7 +716,7 @@ private fun SchemeOptionCard(
             Icon(
                 imageVector = icon,
                 contentDescription = null,
-                tint = if (selected) ElectricCyan else MaterialTheme.colorScheme.onSurfaceVariant,
+                tint = if (selected) InkBlack else InkMuted,
                 modifier = Modifier
                     .padding(top = 2.dp)
                     .size(20.dp),
@@ -649,12 +728,12 @@ private fun SchemeOptionCard(
                 Text(
                     text = title,
                     style = MaterialTheme.typography.titleSmall,
-                    color = MaterialTheme.colorScheme.onSurface,
+                    color = InkBlack,
                 )
                 Text(
                     text = description,
                     style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = InkSecondary,
                 )
             }
             Box(
@@ -663,7 +742,7 @@ private fun SchemeOptionCard(
                     .clip(CircleShape)
                     .border(
                         width = 2.dp,
-                        color = if (selected) ElectricCyan else MaterialTheme.colorScheme.outline,
+                        color = if (selected) InkBlack else InkMuted,
                         shape = CircleShape,
                     ),
                 contentAlignment = Alignment.Center,
@@ -673,7 +752,7 @@ private fun SchemeOptionCard(
                         modifier = Modifier
                             .size(10.dp)
                             .clip(CircleShape)
-                            .background(ElectricCyan),
+                            .background(InkBlack),
                     )
                 }
             }
@@ -689,96 +768,108 @@ private fun PartitionLayoutDiagram(
     val p1Bytes = plan?.bootPartitionBytes ?: (1024L * 1024L * 1024L)
     val p2Bytes = plan?.dataPartitionBytes ?: (14L * 1024L * 1024L * 1024L)
     val total = (p1Bytes + p2Bytes).coerceAtLeast(1L)
-    val p1Weight = (p1Bytes.toFloat() / total.toFloat()).coerceIn(0.24f, 0.45f)
-    val p2Weight = (1f - p1Weight).coerceAtLeast(0.55f)
+    val p1Weight = (p1Bytes.toFloat() / total.toFloat()).coerceIn(0.24f, 0.44f)
+    val p2Weight = (1f - p1Weight).coerceAtLeast(0.56f)
 
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(14.dp))
-            .background(Color(0xFF0D1422))
-            .border(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.6f), RoundedCornerShape(14.dp))
-            .padding(12.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+    LiquidGlassSurface(
+        modifier = Modifier.fillMaxWidth(),
+        cornerRadius = 18.dp,
+        tone = LiquidGlassTone.ELEVATED,
+        blurRadius = 4.dp,
+        refractionHeight = 12.dp,
+        refractionAmount = 16.dp,
+        shadowElevation = 4.dp,
     ) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically,
+        Column(
+            modifier = Modifier.padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Text(
-                text = stringResource(R.string.partition_map_title),
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            Text(
-                text = scheme.shortLabel,
-                style = MaterialTheme.typography.labelSmall,
-                color = ElectricCyan,
-            )
-        }
-
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(34.dp)
-                .clip(RoundedCornerShape(8.dp)),
-            horizontalArrangement = Arrangement.spacedBy(3.dp),
-        ) {
-            Box(
-                modifier = Modifier
-                    .weight(p1Weight)
-                    .fillMaxHeight()
-                    .background(
-                        Brush.horizontalGradient(
-                            listOf(Color(0xFF0284C7), ElectricCyan),
-                        ),
-                    ),
-                contentAlignment = Alignment.Center,
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = "FAT32",
+                    text = stringResource(R.string.partition_map_title),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = InkSecondary,
+                )
+                Text(
+                    text = scheme.shortLabel,
                     style = MaterialTheme.typography.labelSmall,
-                    color = Color(0xFF04131D),
+                    color = InkBlack,
                     fontWeight = FontWeight.Bold,
                 )
             }
-            Box(
+
+            Row(
                 modifier = Modifier
-                    .weight(p2Weight)
-                    .fillMaxHeight()
-                    .background(
-                        Brush.horizontalGradient(
-                            listOf(Color(0xFF059669), EmeraldReady),
-                        ),
-                    ),
-                contentAlignment = Alignment.Center,
+                    .fillMaxWidth()
+                    .height(34.dp)
+                    .clip(RoundedCornerShape(10.dp)),
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
             ) {
+                Box(
+                    modifier = Modifier
+                        .weight(p1Weight)
+                        .fillMaxHeight()
+                        .clip(RoundedCornerShape(10.dp))
+                        .background(
+                            Brush.horizontalGradient(
+                                listOf(Color(0xFF1A1D24), Color(0xFF333844)),
+                            ),
+                        ),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(
+                        text = "FAT32",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = GlassWhite,
+                        fontWeight = FontWeight.Bold,
+                    )
+                }
+                Box(
+                    modifier = Modifier
+                        .weight(p2Weight)
+                        .fillMaxHeight()
+                        .clip(RoundedCornerShape(10.dp))
+                        .background(
+                            Brush.horizontalGradient(
+                                listOf(Color(0xFFDDE0E7), Color(0xFFECEEF3)),
+                            ),
+                        )
+                        .border(1.dp, Color.White, RoundedCornerShape(10.dp)),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(
+                        text = "exFAT · install.wim (>4 ГБ)",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = InkBlack,
+                        fontWeight = FontWeight.Bold,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.padding(horizontal = 8.dp),
+                    )
+                }
+            }
+
+            // Two non-colliding weighted columns so narrow screens never overlap labels
+            Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
                 Text(
-                    text = "exFAT · install.wim (>4 ГБ)",
+                    text = "● P1: ${if (plan != null) ByteFormatter.formatBytes(plan.bootPartitionBytes) else "≥ 1.0 ГБ"} · FAT32 (EFI + boot.wim)",
                     style = MaterialTheme.typography.labelSmall,
-                    color = Color(0xFF031A11),
-                    fontWeight = FontWeight.Bold,
+                    color = InkBlack,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                Text(
+                    text = "○ P2: ${if (plan != null) ByteFormatter.formatBytes(plan.dataPartitionBytes) else "Остаток"} · exFAT (sources / install.wim)",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = InkSecondary,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
             }
-        }
-
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-        ) {
-            Text(
-                text = "P1: ${if (plan != null) ByteFormatter.formatBytes(plan.bootPartitionBytes) else "≥ 1.0 ГБ"} (EFI + boot.wim)",
-                style = MaterialTheme.typography.labelSmall,
-                color = ElectricCyan,
-            )
-            Text(
-                text = "P2: ${if (plan != null) ByteFormatter.formatBytes(plan.dataPartitionBytes) else "Остаток"} (sources)",
-                style = MaterialTheme.typography.labelSmall,
-                color = EmeraldReady,
-            )
         }
     }
 }
@@ -797,19 +888,15 @@ fun FlashProgressPanel(
         label = "flashProgressAnim",
     )
 
-    Card(
+    LiquidGlassSurface(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(20.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        border = BorderStroke(
-            width = if (progress.isActive || progress.stage == FlashStage.COMPLETED) 1.5.dp else 1.dp,
-            color = when (progress.stage) {
-                FlashStage.COMPLETED -> EmeraldReady
-                FlashStage.FAILED -> CrimsonError
-                FlashStage.IDLE, FlashStage.CANCELLED -> MaterialTheme.colorScheme.outline
-                else -> ElectricCyan
-            },
-        ),
+        cornerRadius = 26.dp,
+        tone = LiquidGlassTone.LIGHT,
+        blurRadius = 5.dp,
+        refractionHeight = 18.dp,
+        refractionAmount = 26.dp,
+        shadowElevation = 14.dp,
+        isHighlighted = progress.isActive || progress.stage == FlashStage.COMPLETED,
     ) {
         Column(
             modifier = Modifier.padding(18.dp),
@@ -832,28 +919,26 @@ fun FlashProgressPanel(
                             FlashStage.CANCELLED -> Icons.Filled.Warning
                             else -> Icons.Filled.Usb
                         }
-                        val stageTint = when (progress.stage) {
-                            FlashStage.COMPLETED -> EmeraldReady
-                            FlashStage.FAILED -> CrimsonError
-                            FlashStage.CANCELLED -> AmberPulse
-                            else -> ElectricCyan
-                        }
                         Icon(
                             imageVector = stageIcon,
                             contentDescription = null,
-                            tint = stageTint,
+                            tint = InkBlack,
                             modifier = Modifier.size(20.dp),
                         )
                         Text(
                             text = stageTitle(progress.stage),
                             style = MaterialTheme.typography.titleSmall,
-                            color = MaterialTheme.colorScheme.onSurface,
+                            color = InkBlack,
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis,
                         )
                     }
+                    Spacer(Modifier.width(8.dp))
                     Text(
                         text = "${(animatedProgress * 100f).toInt()}%",
                         style = MaterialTheme.typography.titleMedium.copy(fontFamily = JetBrainsMonoFontFamily),
-                        color = if (progress.stage == FlashStage.COMPLETED) EmeraldReady else ElectricCyan,
+                        color = InkBlack,
+                        fontWeight = FontWeight.Bold,
                     )
                 }
 
@@ -864,15 +949,10 @@ fun FlashProgressPanel(
                         .height(10.dp)
                         .clip(RoundedCornerShape(6.dp))
                         .testTag("flash_progress_bar"),
-                    color = when (progress.stage) {
-                        FlashStage.COMPLETED -> EmeraldReady
-                        FlashStage.FAILED -> CrimsonError
-                        else -> ElectricCyan
-                    },
-                    trackColor = SlateSurfaceHigh,
+                    color = InkBlack,
+                    trackColor = ProgressTrackGray,
                 )
 
-                // Telemetry metrics row: Speed, Bytes, ETA
                 if (progress.totalBytes > 0L) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
@@ -886,17 +966,17 @@ fun FlashProgressPanel(
                             } else {
                                 "—"
                             },
-                            accent = AmberPulse,
+                            modifier = Modifier.weight(1f),
                         )
                         TelemetryStat(
                             label = "ЗАПИСАНО",
                             value = "${ByteFormatter.formatBytes(progress.bytesWritten)} / ${ByteFormatter.formatBytes(progress.totalBytes)}",
-                            accent = ElectricCyan,
+                            modifier = Modifier.weight(1.4f),
                         )
                         TelemetryStat(
                             label = "ОСТАЛОСЬ",
                             value = ByteFormatter.formatDuration(progress.etaSeconds),
-                            accent = EmeraldReady,
+                            modifier = Modifier.weight(0.9f),
                         )
                     }
                 }
@@ -905,121 +985,90 @@ fun FlashProgressPanel(
                     Text(
                         text = "▸ ${progress.currentFile}",
                         style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        color = InkSecondary,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
                 }
 
                 if (progress.errorMessage != null) {
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clip(RoundedCornerShape(12.dp))
-                            .background(MaterialTheme.colorScheme.errorContainer)
-                            .padding(12.dp),
+                    LiquidGlassSurface(
+                        modifier = Modifier.fillMaxWidth(),
+                        cornerRadius = 14.dp,
+                        tone = LiquidGlassTone.ELEVATED,
+                        isHighlighted = true,
+                        shadowElevation = 2.dp,
                     ) {
                         Text(
                             text = progress.errorMessage,
                             style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onErrorContainer,
+                            color = InkBlack,
+                            modifier = Modifier.padding(12.dp),
                         )
                     }
                 }
             }
 
-            // Primary Action CTA
             when {
                 progress.isActive -> {
-                    OutlinedButton(
+                    GlassActionButton(
+                        text = stringResource(R.string.action_cancel_flash),
+                        tone = LiquidGlassTone.ELEVATED,
                         onClick = onCancelClick,
-                        shape = RoundedCornerShape(14.dp),
-                        border = BorderStroke(1.5.dp, CrimsonError),
-                        colors = ButtonDefaults.outlinedButtonColors(contentColor = CrimsonError),
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(54.dp)
                             .testTag("cancel_flash_button"),
-                    ) {
-                        Text(
-                            text = stringResource(R.string.action_cancel_flash),
-                            style = MaterialTheme.typography.labelLarge,
-                        )
-                    }
+                    )
                 }
 
                 progress.stage == FlashStage.COMPLETED -> {
                     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                        Box(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clip(RoundedCornerShape(14.dp))
-                                .background(MaterialTheme.colorScheme.tertiaryContainer)
-                                .border(1.dp, EmeraldReady.copy(alpha = 0.5f), RoundedCornerShape(14.dp))
-                                .padding(14.dp),
+                        LiquidGlassSurface(
+                            modifier = Modifier.fillMaxWidth(),
+                            cornerRadius = 18.dp,
+                            tone = LiquidGlassTone.ELEVATED,
+                            shadowElevation = 4.dp,
                         ) {
-                            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                            Column(
+                                modifier = Modifier.padding(14.dp),
+                                verticalArrangement = Arrangement.spacedBy(6.dp),
+                            ) {
                                 Text(
                                     text = stringResource(R.string.guide_card_title),
                                     style = MaterialTheme.typography.titleSmall,
-                                    color = EmeraldReady,
+                                    color = InkBlack,
                                 )
                                 Text(
                                     text = stringResource(R.string.guide_card_body),
                                     style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurface,
+                                    color = InkCharcoal,
                                 )
                             }
                         }
 
-                        Button(
+                        GlassActionButton(
+                            text = stringResource(R.string.action_reset_done),
+                            icon = Icons.Filled.CheckCircle,
+                            tone = LiquidGlassTone.DARK,
                             onClick = onResetClick,
-                            shape = RoundedCornerShape(14.dp),
-                            colors = ButtonDefaults.buttonColors(
-                                containerColor = EmeraldReady,
-                                contentColor = Color(0xFF041A11),
-                            ),
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .height(54.dp)
                                 .testTag("reset_done_button"),
-                        ) {
-                            Text(
-                                text = stringResource(R.string.action_reset_done),
-                                style = MaterialTheme.typography.labelLarge,
-                            )
-                        }
+                        )
                     }
                 }
 
                 else -> {
-                    Button(
-                        onClick = onStartClick,
+                    GlassActionButton(
+                        text = stringResource(R.string.action_start_flash),
+                        icon = Icons.Filled.Usb,
+                        tone = LiquidGlassTone.DARK,
                         enabled = canStartFlash,
-                        shape = RoundedCornerShape(14.dp),
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = ElectricCyan,
-                            contentColor = Color(0xFF04131D),
-                            disabledContainerColor = SlateSurfaceHigh,
-                            disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                        ),
+                        onClick = onStartClick,
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(56.dp)
                             .testTag("start_flash_button"),
-                    ) {
-                        Icon(
-                            imageVector = Icons.Filled.Usb,
-                            contentDescription = null,
-                            modifier = Modifier.size(20.dp),
-                        )
-                        Spacer(Modifier.width(8.dp))
-                        Text(
-                            text = stringResource(R.string.action_start_flash),
-                            style = MaterialTheme.typography.labelLarge,
-                            fontWeight = FontWeight.Bold,
-                        )
-                    }
+                    )
                 }
             }
         }
@@ -1030,19 +1079,25 @@ fun FlashProgressPanel(
 private fun TelemetryStat(
     label: String,
     value: String,
-    accent: Color,
+    modifier: Modifier = Modifier,
 ) {
-    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+    Column(
+        modifier = modifier,
+        verticalArrangement = Arrangement.spacedBy(2.dp),
+    ) {
         Text(
             text = label,
             style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            color = InkMuted,
+            maxLines = 1,
         )
         Text(
             text = value,
             style = MaterialTheme.typography.labelMedium,
-            color = accent,
+            color = InkBlack,
             fontWeight = FontWeight.Bold,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
         )
     }
 }
@@ -1053,42 +1108,47 @@ fun DiagnosticConsoleCard(
     expanded: Boolean,
     onToggle: () -> Unit,
 ) {
-    Card(
+    LiquidGlassSurface(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = Color(0xFF080C14)),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.6f)),
+        cornerRadius = 22.dp,
+        tone = LiquidGlassTone.LIGHT,
+        blurRadius = 5.dp,
+        refractionHeight = 14.dp,
+        refractionAmount = 22.dp,
+        shadowElevation = 10.dp,
     ) {
         Column {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
                     .minimumInteractiveComponentSize()
-                    .clickable(onClick = onToggle)
-                    .padding(horizontal = 16.dp, vertical = 12.dp)
-                    .testTag("toggle_console_button"),
+                    .padding(horizontal = 16.dp, vertical = 12.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween,
             ) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    modifier = Modifier.weight(1f),
                 ) {
                     Icon(
                         imageVector = Icons.Filled.Terminal,
                         contentDescription = stringResource(R.string.console_toggle_cd),
-                        tint = ElectricCyan,
+                        tint = InkBlack,
                         modifier = Modifier.size(18.dp),
                     )
                     Text(
                         text = stringResource(R.string.console_title),
                         style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.onSurface,
+                        color = InkBlack,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
                     )
                 }
-                StatusPill(
-                    text = "${logs.size} зап.",
-                    accent = ElectricCyan,
+                GlassChipButton(
+                    text = if (expanded) "Скрыть (${logs.size})" else "Открыть (${logs.size})",
+                    onClick = onToggle,
+                    modifier = Modifier.testTag("toggle_console_button"),
                 )
             }
 
@@ -1097,54 +1157,52 @@ fun DiagnosticConsoleCard(
                     Text(
                         text = "Журнал пуст — подключите OTG-флешку и выберите ISO.",
                         style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        color = InkSecondary,
                         modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 14.dp),
                     )
                 } else {
-                    LazyColumn(
+                    // Non-lazy bounded vertical scroll avoids nested LazyColumn-in-Scrollable conflicts
+                    val recentLogs = logs.takeLast(60).asReversed()
+                    Column(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .heightIn(min = 96.dp, max = 220.dp)
-                            .padding(start = 14.dp, end = 14.dp, bottom = 14.dp),
-                        verticalArrangement = Arrangement.spacedBy(4.dp),
+                            .padding(start = 14.dp, end = 14.dp, bottom = 14.dp)
+                            .clip(RoundedCornerShape(14.dp))
+                            .background(GlassMist.copy(alpha = 0.72f))
+                            .border(1.dp, Color.White.copy(alpha = 0.85f), RoundedCornerShape(14.dp))
+                            .heightIn(min = 84.dp, max = 210.dp)
+                            .verticalScroll(rememberScrollState())
+                            .padding(12.dp),
+                        verticalArrangement = Arrangement.spacedBy(5.dp),
                     ) {
-                        items(logs.asReversed()) { entry ->
-                            val color = when (entry.level) {
-                                LogLevel.INFO -> Color(0xFFCBD5E1)
-                                LogLevel.SUCCESS -> EmeraldReady
-                                LogLevel.WARN -> AmberPulse
-                                LogLevel.ERROR -> CrimsonError
+                        recentLogs.forEach { entry ->
+                            val prefix = when (entry.level) {
+                                LogLevel.INFO -> "·"
+                                LogLevel.SUCCESS -> "✓"
+                                LogLevel.WARN -> "!"
+                                LogLevel.ERROR -> "×"
+                            }
+                            val textColor = when (entry.level) {
+                                LogLevel.INFO -> InkSecondary
+                                LogLevel.SUCCESS -> InkBlack
+                                LogLevel.WARN -> InkCharcoal
+                                LogLevel.ERROR -> InkBlack
                             }
                             Text(
-                                text = "[${entry.timestamp}] ${entry.message}",
+                                text = "[${entry.timestamp}] $prefix ${entry.message}",
                                 style = MaterialTheme.typography.labelSmall,
-                                color = color,
+                                color = textColor,
+                                fontWeight = if (entry.level == LogLevel.ERROR || entry.level == LogLevel.SUCCESS) {
+                                    FontWeight.SemiBold
+                                } else {
+                                    FontWeight.Normal
+                                },
                             )
                         }
                     }
                 }
             }
         }
-    }
-}
-
-@Composable
-fun StatusPill(
-    text: String,
-    accent: Color,
-) {
-    Surface(
-        shape = RoundedCornerShape(8.dp),
-        color = accent.copy(alpha = 0.14f),
-        border = BorderStroke(1.dp, accent.copy(alpha = 0.45f)),
-    ) {
-        Text(
-            text = text,
-            style = MaterialTheme.typography.labelSmall,
-            color = accent,
-            fontWeight = FontWeight.SemiBold,
-            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-        )
     }
 }
 

@@ -1,37 +1,37 @@
 package com.example.ui.theme
 
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 
-private val BootForgeDarkScheme = darkColorScheme(
-    primary = ElectricCyan,
-    onPrimary = OnElectricCyan,
-    primaryContainer = DeepCyanContainer,
-    onPrimaryContainer = ElectricCyan,
-    secondary = AmberPulse,
-    onSecondary = ObsidianBg,
-    secondaryContainer = AmberContainer,
-    onSecondaryContainer = AmberPulse,
-    tertiary = EmeraldReady,
-    onTertiary = ObsidianBg,
-    tertiaryContainer = EmeraldContainer,
-    onTertiaryContainer = EmeraldReady,
-    error = CrimsonError,
-    onError = IceWhite,
-    errorContainer = CrimsonContainer,
-    onErrorContainer = CrimsonError,
-    background = ObsidianBg,
-    onBackground = IceWhite,
-    surface = SlateSurface,
-    onSurface = IceWhite,
-    surfaceVariant = SlateSurfaceElevated,
-    onSurfaceVariant = SlateTextSecondary,
-    surfaceContainerLow = SlateSurface,
-    surfaceContainer = SlateSurfaceElevated,
-    surfaceContainerHigh = SlateSurfaceHigh,
-    outline = SteelBorder,
-    outlineVariant = SlateSurfaceHigh,
+private val BootForgeMonochromeGlassScheme = lightColorScheme(
+    primary = InkBlack,
+    onPrimary = GlassWhite,
+    primaryContainer = GlassMist,
+    onPrimaryContainer = InkBlack,
+    secondary = InkCharcoal,
+    onSecondary = GlassWhite,
+    secondaryContainer = GlassStone,
+    onSecondaryContainer = InkBlack,
+    tertiary = InkSecondary,
+    onTertiary = GlassWhite,
+    tertiaryContainer = GlassMist,
+    onTertiaryContainer = InkBlack,
+    error = InkCharcoal,
+    onError = GlassWhite,
+    errorContainer = GlassStone,
+    onErrorContainer = InkBlack,
+    background = CanvasAlabaster,
+    onBackground = InkBlack,
+    surface = GlassWhite,
+    onSurface = InkBlack,
+    surfaceVariant = GlassMist,
+    onSurfaceVariant = InkSecondary,
+    surfaceContainerLow = CanvasAlabaster,
+    surfaceContainer = GlassMist,
+    surfaceContainerHigh = GlassStone,
+    outline = HairlineBorder,
+    outlineVariant = GlassStone,
 )
 
 @Composable
@@ -39,7 +39,7 @@ fun BootForgeTheme(
     content: @Composable () -> Unit,
 ) {
     MaterialTheme(
-        colorScheme = BootForgeDarkScheme,
+        colorScheme = BootForgeMonochromeGlassScheme,
         typography = Typography,
         content = content,
     )
