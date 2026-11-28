@@ -1,6 +1,6 @@
 {
-  "name": "BootForge",
-  "description": "Rootless Android utility to create bootable Windows UEFI/BIOS USB drives from ISO images with >4GB install.wim support",
+  "name": "ASUS Boot Helper",
+  "description": "Помощник по подготовке MBR/FAT32 флешки (Rufus, diskpart .bat скрипт) и настройке Legacy BIOS Aptio 2012 на старых ноутбуках ASUS",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

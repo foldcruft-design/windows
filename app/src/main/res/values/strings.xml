@@ -1,75 +1,57 @@
 <resources>
-    <string name="app_name">BootForge</string>
-    <string name="app_subtitle">Windows Bootable USB Creator · No Root</string>
+    <string name="app_name">ASUS Boot Helper</string>
+    <string name="app_subtitle">Aptio Setup Utility 2012 · Legacy BIOS · MBR + FAT32</string>
 
-    <!-- USB Section -->
-    <string name="section_usb_drive">USB-накопитель (OTG)</string>
-    <string name="action_refresh_usb">Обновить USB</string>
-    <string name="action_grant_usb_permission">Выдать доступ к USB</string>
-    <string name="usb_empty_title">OTG-флешка не обнаружена</string>
-    <string name="usb_empty_hint">Подключите USB-флешку (от 8 ГБ) через OTG-переходник. Root-права не требуются.</string>
-    <string name="usb_permission_needed">Требуется разрешение Android USB Host</string>
-    <string name="usb_ready_badge">ГОТОВА</string>
-    <string name="usb_locked_badge">НЕТ ДОСТУПА</string>
-    <string name="usb_block_info">%1$s · Сектор %2$d Б · %3$s</string>
+    <!-- Главный экран -->
+    <string name="home_greeting">Добро пожаловать в ASUS Boot Helper</string>
+    <string name="home_warning_title">Важное предупреждение</string>
+    <string name="home_warning_body">Это приложение не создаёт флешку напрямую. Оно подготовит скрипт для ПК.</string>
+    <string name="home_context_note">Старые ноутбуки ASUS (Aptio 2012, Legacy BIOS без UEFI) видят загрузочную флешку только при строгом формате MBR и FAT32.</string>
 
-    <!-- ISO Section -->
-    <string name="section_iso_image">ISO-образ Windows</string>
-    <string name="action_pick_iso">Выбрать ISO-файл</string>
-    <string name="action_change_iso">Сменить ISO</string>
-    <string name="iso_empty_title">Образ не выбран</string>
-    <string name="iso_empty_hint">Выберите официальный Windows 10/11 ISO (поддержка UDF 1.02 и ISO9660/Joliet, потоковое чтение без распаковки в память телефона).</string>
-    <string name="iso_analyzing">Анализ структуры ISO/UDF…</string>
-    <string name="iso_large_wim_badge">install.wim &gt; 4 ГБ · Dual-Partition активен</string>
-    <string name="iso_uefi_ok_badge">UEFI загрузчик найден</string>
+    <string name="btn_rufus_guide">Сгенерировать инструкцию для Rufus</string>
+    <string name="btn_rufus_guide_sub">Пошаговые настройки MBR · BIOS-CSM · FAT32</string>
 
-    <!-- Partition Scheme Section -->
-    <string name="section_partition_scheme">Схема разметки и загрузки</string>
-    <string name="scheme_gpt_title">GPT · UEFI (Рекомендуется)</string>
-    <string name="scheme_gpt_desc">Современные ПК и ноутбуки (Secure Boot совместим). Раздел 1: FAT32 (EFI + boot.wim), Раздел 2: exFAT (install.wim &gt; 4 ГБ).</string>
-    <string name="scheme_mbr_title">MBR · Legacy BIOS / UEFI</string>
-    <string name="scheme_mbr_desc">Старые ПК с BIOS (CSM). Активный раздел 1: FAT32 (загрузчик + boot.wim), Раздел 2: exFAT (sources / install.wim).</string>
+    <string name="btn_download_bat">Скачать готовый .bat скрипт</string>
+    <string name="btn_download_bat_sub">Сохранить create_usb.bat с командами diskpart</string>
 
-    <!-- Partition Preview -->
-    <string name="partition_map_title">Будущая структура флешки</string>
-    <string name="partition_p1_label">P1 · FAT32 (BOOT_EFI)</string>
-    <string name="partition_p2_label">P2 · exFAT (WIN_DATA)</string>
+    <string name="btn_bios_help">Помощь с BIOS</string>
+    <string name="btn_bios_help_sub">Aptio 2012: Launch PXE OpROM и Boot Option #1</string>
 
-    <!-- Action & Confirmation -->
-    <string name="action_start_flash">Создать загрузочную флешку</string>
-    <string name="action_cancel_flash">Остановить запись</string>
-    <string name="action_reset_done">Готово · Новый образ</string>
-    <string name="confirm_dialog_title">Стереть все данные на флешке?</string>
-    <string name="confirm_dialog_body">Накопитель «%1$s» (%2$s) будет полностью переразмечен в %3$s. Все файлы на флешке будут безвозвратно удалены!\n\nНе отключайте OTG-кабель до завершения записи.</string>
-    <string name="confirm_dialog_proceed">Стереть и записать</string>
-    <string name="confirm_dialog_cancel">Отмена</string>
+    <string name="btn_download_iso">Скачать официальный ISO</string>
+    <string name="btn_download_iso_sub">Открыть официальную страницу Windows или Linux</string>
 
-    <!-- Progress & Telemetry -->
-    <string name="progress_speed_format">%1$.1f МБ/с</string>
-    <string name="progress_eta_format">Осталось ~%1$s</string>
-    <string name="progress_bytes_format">%1$s / %2$s</string>
-    <string name="stage_idle">Ожидание запуска</string>
-    <string name="stage_opening_usb">Инициализация USB SCSI блока…</string>
-    <string name="stage_parsing_iso">Чтение каталогов ISO/UDF…</string>
-    <string name="stage_writing_table">Запись таблицы разделов…</string>
-    <string name="stage_formatting_fat32">Форматирование FAT32 (EFI Boot)…</string>
-    <string name="stage_copying_boot">Копирование загрузчика EFI и boot.wim…</string>
-    <string name="stage_formatting_exfat">Форматирование exFAT (Windows Data)…</string>
-    <string name="stage_copying_data">Потоковая запись install.wim и файлов Windows…</string>
-    <string name="stage_finalizing">Запись таблиц FAT, Bitmap и синхронизация…</string>
-    <string name="stage_completed">Загрузочная флешка готова!</string>
-    <string name="stage_failed">Ошибка записи</string>
-    <string name="stage_cancelled">Запись отменена</string>
+    <string name="btn_preview_script">Посмотреть код create_usb.bat</string>
+    <string name="btn_copy_script">Копировать скрипт</string>
+    <string name="btn_share_script">Отправить файл</string>
+    <string name="btn_back_cd">Назад</string>
 
-    <!-- Terminal / Diagnostics -->
-    <string name="console_title">Журнал операций (SCSI / FS)</string>
-    <string name="console_toggle_cd">Показать или скрыть журнал операций</string>
-    <string name="guide_card_title">Как загрузить ПК с этой флешки</string>
-    <string name="guide_card_body">1. Безопасно извлеките флешку из телефона и вставьте в выключенный ПК.\n2. Включите ПК и нажимайте клавишу Boot Menu (F12, F8, F11 или ESC).\n3. Выберите UEFI: &lt;имя вашей флешки&gt;.\n4. Установщик Windows (WinPE) загрузится с раздела FAT32 и автоматически подхватит install.wim с раздела exFAT.</string>
+    <!-- Диалог выбора ISO -->
+    <string name="iso_dialog_title">Официальная загрузка ISO</string>
+    <string name="iso_dialog_body">Выберите операционную систему — ссылка откроется в браузере вашего телефона.</string>
+    <string name="iso_option_windows">Windows 10 (Официальный сайт Microsoft)</string>
+    <string name="iso_option_linux">Linux Mint / Ubuntu (Лёгкая система для старого ПК)</string>
+    <string name="iso_option_rufus">Rufus (Официальный сайт rufus.ie)</string>
+    <string name="action_close">Закрыть</string>
 
-    <!-- Notification -->
-    <string name="notif_channel_name">Запись загрузочной USB-флешки</string>
-    <string name="notif_title_flashing">BootForge: запись Windows на USB</string>
-    <string name="notif_title_done">BootForge: загрузочная флешка готова</string>
-    <string name="notif_title_error">BootForge: ошибка записи USB</string>
+    <!-- Экран инструкции Rufus -->
+    <string name="rufus_screen_title">Инструкция для Rufus</string>
+    <string name="rufus_screen_subtitle">Строгие параметры для ASUS Aptio 2012 (Legacy BIOS)</string>
+    <string name="rufus_open_site">Открыть официальный сайт Rufus</string>
+    <string name="rufus_go_bios">Перейти к настройке BIOS</string>
+
+    <!-- Экран помощи с BIOS -->
+    <string name="bios_screen_title">Помощь с BIOS (ASUS)</string>
+    <string name="bios_screen_subtitle">Aptio Setup Utility 2012 · Вкладка Boot</string>
+
+    <!-- Экран предпросмотра скрипта -->
+    <string name="script_screen_title">Скрипт create_usb.bat</string>
+    <string name="script_screen_subtitle">Запустите на ПК от имени администратора</string>
+
+    <!-- Сообщения сохранения / разрешений -->
+    <string name="msg_script_saved_saf">Файл create_usb.bat успешно сохранён через системный проводник.</string>
+    <string name="msg_script_saved_downloads">Файловый менеджер не найден или отменён — файл сохранён напрямую в папку Загрузки: %1$s</string>
+    <string name="msg_script_saved_app_dir">Файл create_usb.bat сохранён в память приложения (%1$s). Вы можете сразу отправить его на ПК кнопкой «Отправить файл».</string>
+    <string name="msg_permission_denied">Нет разрешения на запись в память телефона. Файл сохранён в папку приложения — используйте «Отправить файл» или «Копировать скрипт».</string>
+    <string name="msg_copied">Текст create_usb.bat скопирован в буфер обмена.</string>
+    <string name="msg_no_browser">Не найден браузер для открытия ссылки. Ссылка скопирована в буфер обмена.</string>
 </resources>

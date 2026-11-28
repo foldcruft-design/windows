@@ -1,4 +1,4 @@
-name: Build BootForge Android APK
+name: Build ASUS Boot Helper Android APK
 
 on:
   push:
@@ -51,11 +51,11 @@ jobs:
               -keyalg RSA \
               -keysize 2048 \
               -validity 10000 \
-              -dname "CN=Android Debug,O=BootForge,C=US"
+              -dname "CN=Android Debug,O=AsusBootHelper,C=US"
           fi
 
-      - name: Run unit tests (GPT, MBR, FAT32, exFAT, ISO/UDF)
-        run: gradle :app:testDebugUnitTest --tests "com.example.BootForgeEngineTest" --tests "com.example.ExampleUnitTest" --stacktrace
+      - name: Run unit tests
+        run: gradle :app:testDebugUnitTest --tests "com.example.AsusBootHelperTest" --tests "com.example.ExampleUnitTest" --stacktrace
 
       - name: Build Debug APK
         run: gradle :app:assembleDebug --stacktrace
@@ -63,7 +63,7 @@ jobs:
       - name: Upload Debug APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: BootForge-debug-apk
+          name: ASUS-Boot-Helper-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30
@@ -88,7 +88,7 @@ jobs:
         if: steps.release_build.outputs.built == 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: BootForge-release-apk
+          name: ASUS-Boot-Helper-release-apk
           path: app/build/outputs/apk/release/app-release.apk
           if-no-files-found: warn
           retention-days: 30
